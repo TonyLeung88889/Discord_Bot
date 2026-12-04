@@ -1,11 +1,21 @@
 services:
+  bgutil-provider:
+    image: brainicism/bgutil-ytdlp-pot-provider:2.0.2
+    container_name: bgutil-provider
+    init: true
+    restart: unless-stopped
+    expose:
+      - "4416"
+
   bot:
     build: .
     container_name: discord-music-bot
     env_file:
       - .env
+    environment:
+      - BGUTIL_POT_URL=http://bgutil-provider:4416
+    depends_on:
+      - bgutil-provider
     restart: unless-stopped
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
       - ./media:/app/media
