@@ -1,0 +1,21 @@
+# Secrets and session cookies
+.env
+.env.*
+!.env.example
+*cookies*.txt
+*.cookies
+
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local audio / downloaded media (remove these 2 lines if you want to track media/test.mp3)
+media/*
+!media/.gitkeep
+
+# macOS metadata & logs
+.DS_Store
+*.log
